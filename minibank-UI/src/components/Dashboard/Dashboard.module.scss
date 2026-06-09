@@ -1,0 +1,1017 @@
+// dashboard.module.scss
+// ViệtBank Dashboard - CSS Modules with SCSS
+
+// ─── CSS Custom Properties (mirroring Tailwind config) ─────────────────────────
+:root {
+  // Color tokens
+  --color-primary: #003d9b;
+  --color-primary-container: #0052cc;
+  --color-primary-fixed: #dae2ff;
+  --color-primary-fixed-dim: #b2c5ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #c4d2ff;
+  --color-on-primary-fixed: #001848;
+  --color-on-primary-fixed-variant: #0040a2;
+  --color-inverse-primary: #b2c5ff;
+
+  --color-secondary: #285ab9;
+  --color-secondary-container: #709bfe;
+  --color-secondary-fixed: #d9e2ff;
+  --color-secondary-fixed-dim: #b1c6ff;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #003179;
+  --color-on-secondary-fixed: #001946;
+  --color-on-secondary-fixed-variant: #00419d;
+
+  --color-tertiary: #7b2600;
+  --color-tertiary-container: #a33500;
+  --color-tertiary-fixed: #ffdbcf;
+  --color-tertiary-fixed-dim: #ffb59b;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #ffc6b2;
+  --color-on-tertiary-fixed: #380d00;
+  --color-on-tertiary-fixed-variant: #812800;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #f8f9fb;
+  --color-surface-bright: #f8f9fb;
+  --color-surface-dim: #d9dadc;
+  --color-surface-variant: #e1e2e4;
+  --color-surface-tint: #0c56d0;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f6;
+  --color-surface-container: #edeef0;
+  --color-surface-container-high: #e7e8ea;
+  --color-surface-container-highest: #e1e2e4;
+
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #434654;
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f3;
+
+  --color-outline: #737685;
+  --color-outline-variant: #c3c6d6;
+  --color-background: #f8f9fb;
+  --color-on-background: #191c1e;
+
+  // Typography scale
+  --font-family-base: 'Inter', sans-serif;
+
+  --fs-display-lg: 48px;
+  --lh-display-lg: 1.2;
+  --ls-display-lg: -0.02em;
+  --fw-display-lg: 700;
+
+  --fs-headline-lg: 32px;
+  --lh-headline-lg: 1.3;
+  --ls-headline-lg: -0.01em;
+  --fw-headline-lg: 600;
+
+  --fs-headline-lg-mobile: 24px;
+  --lh-headline-lg-mobile: 1.3;
+  --fw-headline-lg-mobile: 600;
+
+  --fs-title-md: 20px;
+  --lh-title-md: 1.4;
+  --fw-title-md: 600;
+
+  --fs-body-lg: 16px;
+  --lh-body-lg: 1.6;
+  --fw-body-lg: 400;
+
+  --fs-body-sm: 14px;
+  --lh-body-sm: 1.5;
+  --fw-body-sm: 400;
+
+  --fs-label-md: 12px;
+  --lh-label-md: 1.2;
+  --ls-label-md: 0.05em;
+  --fw-label-md: 500;
+
+  --fs-money-display: 28px;
+  --lh-money-display: 1.2;
+  --ls-money-display: -0.01em;
+  --fw-money-display: 700;
+
+  // Spacing
+  --sp-xs: 4px;
+  --sp-base: 8px;
+  --sp-sm: 12px;
+  --sp-md: 24px;
+  --sp-gutter: 24px;
+  --sp-lg: 48px;
+  --sp-margin-mobile: 16px;
+
+  // Border radius
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  // Container
+  --container-max: 1200px;
+  --sidebar-width: 256px;
+}
+
+// ─── Typography Mixins ──────────────────────────────────────────────────────────
+@mixin font-display-lg {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-display-lg);
+  line-height: var(--lh-display-lg);
+  letter-spacing: var(--ls-display-lg);
+  font-weight: var(--fw-display-lg);
+}
+
+@mixin font-headline-lg {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-headline-lg);
+  line-height: var(--lh-headline-lg);
+  letter-spacing: var(--ls-headline-lg);
+  font-weight: var(--fw-headline-lg);
+}
+
+@mixin font-headline-lg-mobile {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-headline-lg-mobile);
+  line-height: var(--lh-headline-lg-mobile);
+  font-weight: var(--fw-headline-lg-mobile);
+}
+
+@mixin font-title-md {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-title-md);
+  line-height: var(--lh-title-md);
+  font-weight: var(--fw-title-md);
+}
+
+@mixin font-body-lg {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  font-weight: var(--fw-body-lg);
+}
+
+@mixin font-body-sm {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--fw-body-sm);
+}
+
+@mixin font-label-md {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-label-md);
+  line-height: var(--lh-label-md);
+  letter-spacing: var(--ls-label-md);
+  font-weight: var(--fw-label-md);
+}
+
+// ─── Global Reset ───────────────────────────────────────────────────────────────
+.body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+// ─── Icon Styles ─────────────────────────────────────────────────────────────
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+// ─── Layout Wrapper ─────────────────────────────────────────────────────────────
+.pageWrapper {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  min-height: 100vh;
+}
+
+// ─── Sidebar ───────────────────────────────────────────────────────────────────
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  display: none;
+  flex-direction: column;
+  background-color: var(--color-surface-container-lowest);
+  border-right: 1px solid var(--color-outline-variant);
+  z-index: 50;
+
+  @media (min-width: 1024px) {
+    display: flex;
+  }
+}
+
+.sidebarLogo {
+  padding: var(--sp-md) var(--sp-gutter);
+
+  h1 {
+    @include font-headline-lg;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-base);
+  padding: var(--sp-md) 0;
+  flex-grow: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 8px;
+  padding: 12px 16px;
+  border-radius: var(--radius-xl);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: background-color 0.2s ease, opacity 0.15s ease;
+  cursor: pointer;
+
+  @include font-label-md;
+
+  &:hover {
+    background-color: var(--color-surface-container-high);
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.navItemActive {
+  composes: navItem;
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-weight: 700;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  border-top: 1px solid var(--color-outline-variant);
+  padding: var(--sp-md);
+}
+
+.sidebarUser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sidebarAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  object-fit: cover;
+}
+
+.sidebarUserName {
+  @include font-label-md;
+  color: var(--color-on-surface);
+  font-weight: 700;
+}
+
+.sidebarUserRole {
+  font-size: 10px;
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.logoutButton {
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+  @include font-label-md;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover {
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
+  }
+}
+
+// ─── Main Content ───────────────────────────────────────────────────────────────
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 1024px) {
+    margin-left: var(--sidebar-width);
+  }
+}
+
+// ─── Top App Bar / Header ───────────────────────────────────────────────────────
+.header {
+  width: 100%;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-surface-bright);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--sp-gutter);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menuButton {
+  display: flex;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--color-surface-container-low);
+  }
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.headerBrand {
+  @include font-headline-lg-mobile;
+  font-weight: 700;
+  color: var(--color-primary);
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.headerNav {
+  display: none;
+  gap: var(--sp-md);
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.headerNavLink {
+  @include font-body-lg;
+  text-decoration: none;
+  color: var(--color-on-surface-variant);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.headerNavLinkActive {
+  composes: headerNavLink;
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 4px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.headerIconButton {
+  padding: 8px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: var(--color-surface-container-low);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.headerUserAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  margin-left: 8px;
+  object-fit: cover;
+}
+
+// ─── Dashboard Canvas ───────────────────────────────────────────────────────────
+.canvas {
+  flex-grow: 1;
+  padding: var(--sp-gutter);
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+// ─── Welcome Section ────────────────────────────────────────────────────────────
+.welcomeSection {
+  margin-bottom: var(--sp-lg);
+}
+
+.welcomeTitle {
+  @include font-headline-lg;
+  color: var(--color-on-surface);
+  margin-bottom: var(--sp-xs);
+}
+
+.welcomeSubtitle {
+  @include font-body-lg;
+  color: var(--color-on-surface-variant);
+}
+
+// ─── Bento Grid ─────────────────────────────────────────────────────────────────
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-gutter);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+// ─── Balance Card ───────────────────────────────────────────────────────────────
+.balanceCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: var(--sp-lg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  @media (min-width: 768px) {
+    grid-column: span 8;
+  }
+}
+
+.balanceCardBg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--sp-lg);
+  opacity: 0.1;
+  font-size: 120px;
+  pointer-events: none;
+}
+
+.balanceCardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.balanceCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--sp-lg);
+}
+
+.balanceLabel {
+  @include font-label-md;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.balanceAmount {
+  @include font-display-lg;
+  transition: transform 0.15s ease;
+
+  &.pop {
+    transform: scale(1.05);
+  }
+}
+
+.balanceToggle {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 8px;
+  cursor: pointer;
+  color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.balanceStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+  margin-top: var(--sp-lg);
+  padding-top: var(--sp-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.balanceStat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.balanceStatIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balanceStatLabel {
+  font-size: 10px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.balanceStatValue {
+  @include font-title-md;
+}
+
+// ─── Quick Actions Card ──────────────────────────────────────────────────────────
+.quickActionsCard {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-md);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @media (min-width: 768px) {
+    grid-column: span 4;
+  }
+}
+
+.quickActionsTitle {
+  @include font-title-md;
+  margin-bottom: var(--sp-md);
+}
+
+.quickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-sm);
+}
+
+.quickActionButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-md);
+  border-radius: var(--radius-xl);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+  gap: 8px;
+
+  .icon {
+    transition: transform 0.2s;
+  }
+
+  &:hover .icon {
+    transform: scale(1.1);
+  }
+
+  .actionLabel {
+    @include font-label-md;
+    display: block;
+  }
+}
+
+.quickActionSend {
+  composes: quickActionButton;
+  background-color: rgba(40, 90, 185, 0.1);
+  color: var(--color-secondary);
+
+  &:hover {
+    background-color: rgba(40, 90, 185, 0.2);
+  }
+}
+
+.quickActionQr {
+  composes: quickActionButton;
+  background-color: rgba(255, 219, 207, 0.3);
+  color: var(--color-tertiary);
+
+  &:hover {
+    background-color: rgba(255, 219, 207, 0.5);
+  }
+}
+
+.quickActionTopup {
+  composes: quickActionButton;
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+
+  &:hover {
+    background-color: var(--color-surface-container-highest);
+  }
+}
+
+.quickActionMore {
+  composes: quickActionButton;
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+
+  &:hover {
+    background-color: var(--color-surface-container-highest);
+  }
+}
+
+// ─── Transactions Card ───────────────────────────────────────────────────────────
+.transactionsCard {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-md);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  @media (min-width: 768px) {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    grid-column: span 9;
+  }
+}
+
+.transactionsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-md);
+}
+
+.transactionsTitle {
+  @include font-title-md;
+}
+
+.transactionsViewAll {
+  @include font-label-md;
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.transactionList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transactionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-sm) 8px;
+  border-bottom: 1px solid rgba(195, 198, 214, 0.3);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--color-surface-container-low);
+    transform: translateX(4px);
+  }
+}
+
+.transactionLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.transactionIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+  flex-shrink: 0;
+}
+
+.transactionIconPrimary {
+  composes: transactionIcon;
+  background-color: var(--color-primary-fixed);
+  color: var(--color-primary);
+}
+
+.transactionName {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-on-surface);
+}
+
+.transactionDate {
+  @include font-body-sm;
+  color: var(--color-on-surface-variant);
+}
+
+.transactionRight {
+  text-align: right;
+}
+
+.transactionAmount {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-on-surface);
+}
+
+.transactionAmountPositive {
+  composes: transactionAmount;
+  color: #36b37e;
+}
+
+.transactionBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badgeCompleted {
+  composes: transactionBadge;
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+.badgeCompletedGreen {
+  composes: transactionBadge;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badgePending {
+  composes: transactionBadge;
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+// ─── Sidebar Right: Savings + Insights ──────────────────────────────────────────
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gutter);
+
+  @media (min-width: 768px) {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    grid-column: span 3;
+  }
+}
+
+// Savings goal card
+.savingsCard {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.savingsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-sm);
+}
+
+.savingsLabel {
+  @include font-label-md;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.savingsTitle {
+  @include font-title-md;
+  margin-bottom: 8px;
+}
+
+.savingsProgressTrack {
+  width: 100%;
+  background-color: rgba(196, 210, 255, 0.2);
+  border-radius: var(--radius-full);
+  height: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.savingsProgressFill {
+  background-color: #ffffff;
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.savingsFooter {
+  display: flex;
+  justify-content: space-between;
+  @include font-label-md;
+}
+
+// Insight / Tip card
+.insightCard {
+  background-color: var(--color-surface-container-highest);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-md);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.insightImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 128px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--sp-sm);
+}
+
+.insightImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.insightTagline {
+  @include font-label-md;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.insightBody {
+  @include font-body-sm;
+  color: var(--color-on-surface-variant);
+}
+
+.insightCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--sp-md);
+  @include font-label-md;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: gap 0.2s;
+
+  &:hover {
+    gap: 8px;
+  }
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────────
+.footer {
+  width: 100%;
+  padding: var(--sp-md) 0;
+  margin-top: auto;
+  background-color: var(--color-surface-container);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--sp-gutter);
+  max-width: var(--container-max);
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+
+.footerBrand {
+  @include font-label-md;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.footerLinks {
+  display: flex;
+  gap: var(--sp-md);
+}
+
+.footerLink {
+  @include font-body-sm;
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.footerIcons {
+  display: flex;
+  gap: var(--sp-sm);
+  color: var(--color-on-surface-variant);
+}
+
+// ─── FAB ─────────────────────────────────────────────────────────────────────────
+.fab {
+  position: fixed;
+  bottom: var(--sp-gutter);
+  right: var(--sp-gutter);
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
